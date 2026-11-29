@@ -30,3 +30,4 @@ python gerador.py MATRICULA1 MATRICULA2 -o corpus/sintetica.bin   # semente fixa
 python rodar_testes.py corpus
 ```
 Fontes dos arquivos reais: (preencher obra/link do texto, como a foto e o áudio foram obtidos).
+# Huffman-file-compressor
