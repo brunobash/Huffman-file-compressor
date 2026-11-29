@@ -1,0 +1,3 @@
+#!/bin/sh
+# Atalho para usar exatamente como no enunciado:  ./meucompactador -c livro.txt
+exec python3 "$(dirname "$0")/meucompactador.py" "$@"
