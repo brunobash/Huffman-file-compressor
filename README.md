@@ -4,10 +4,8 @@ Projeto de ENE0211 – Teoria da Informação (Prof. Daniel Guerreiro e Silva).
 
 | Integrante | Matrícula |
 |---|---|
-| [NOME 1] | [MATRÍCULA 1] |
-| [NOME 2] | [MATRÍCULA 2] |
-
-Repositório com o histórico de commits: [LINK DO REPOSITÓRIO]
+| Bruno Vinícius Costa Andrade | 222014438 |
+| Jonathan Castro Pacífico | 242004107 |
 
 ## Requisitos
 
@@ -21,8 +19,8 @@ Repositório com o histórico de commits: [LINK DO REPOSITÓRIO]
 ## Uso
 
 ```
-./meucompactador -c livro.txt          # gera livro.txt.huff
-./meucompactador -d livro.txt.huff     # gera livro.dec.txt
+./meucompactador -c OLivroDoDesassossegoFernandoPessoa.pdf # gera OLivroDoDesassossegoFernandoPessoa.pdf.huff
+./meucompactador -d OLivroDoDesassossegoFernandoPessoa.huff # gera OLivroDoDesassossegoFernandoPessoa.dec.pdf
 ```
 
 `./meucompactador` é um atalho para `python3 meucompactador.py` (em Windows, use diretamente
@@ -125,25 +123,20 @@ empírica. A semente padrão é a soma das matrículas, então o arquivo é repr
 python3 casos_borda.py casos_borda      # os 4 casos obrigatórios da Parte I, item 4
 ```
 
-Arquivos reais do corpus (não incluídos na entrega):
+Arquivos reais do corpus:
 
-- Texto em português: [OBRA, AUTOR, URL DE ONDE FOI OBTIDO, DATA DO DOWNLOAD]
-- Imagem BMP 24 bits: [DESCRIÇÃO; como foi gerada/convertida]
-- Áudio WAV PCM: [DESCRIÇÃO; duração, taxa de amostragem, bits, canais]
-- Arquivo já comprimido: [JPEG/MP3/ZIP; origem]
-- Fonte sintética e casos de borda: gerados pelos scripts acima.
+- **Texto em português**: O Livro do Desassossego, Fernando Pessoa, https://www.dominiopublico.gov.br/download/texto/vo000008.pdf, Data do download: 29/11/2026;
+- **Imagem BMP 24 bits**: Fotografia própria registrada de uma área urbana durante o dia, apresentando vegetação (árvores e grama), cachorro de estimação do Jonathan e céu parcialmente nublado. 
+  - Tamanho exato do arquivo: 2.273.418 bytes (~2,17 MiB).Resolução calculada: Considerando o cabeçalho padrão BMP/DIB de 54 bytes e 3 bytes por pixel (24 bits/pixel, RGB sem compressão), a área de dados possui $2.273.364\text{ bytes} = 757.788\text{ pixels}$, correspondendo à resolução $1005 \times 754$ pixels ($1005 \times 754 \times 3 + 54 = 2.273.418\text{ bytes}$).Como foi gerada/convertida: Obtida originalmente a partir de captura fotográfica digital (foto.jpg) e convertida para o formato Windows Bitmap (BMP) de 24 bits sem compressão (BI_RGB) (e também exportada como PNG para comparação);
+- **Áudio WAV PCM**: Áudio WAV PCM (audio_pcm.wav): Gravação de áudio própria sem compressão em formato RIFF/WAVE (Microsoft PCM linear), com tamanho total de 1.168.428 bytes (1.168.384 bytes de dados de amostras), duração de 13,25 s, taxa de amostragem de 44.100 Hz, resolução de 16 bits por amostra e 1 canal (mono).
+- **Arquivo já comprimido(MP3)**: Christmas Comming - PeacockMusic, Fonte: https://pixabay.com/pt/music/
+- **Fonte sintética e casos de borda**: gerados pelos scripts acima.
 
 ## Testes
 
 ```
 python3 teste_huffman.py -v
 ```
-
-Cobrem: ida e volta (byte a byte e SHA-256) nos casos de borda e em 400 arquivos aleatórios;
-H ≤ L < H + 1; códigos prefixo-livres com soma de Kraft 1; decodificador de referência bit a bit;
-fronteiras de bloco (leitura em blocos de 1 a 13 bytes); palavras-código longas (> 12 bits, com
-frequências de Fibonacci); arquivos corrompidos (todo prefixo truncado e todo byte extra devem
-falhar com erro limpo); linha de comando; gerador da fonte.
 
 ## Verificação de integridade
 
